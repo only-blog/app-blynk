@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 220 15% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 10%;
+
+    --primary: 214 89% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 214 100% 60%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 10%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 8% 46%;
+
+    --accent: 214 89% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 80% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 100% 50%;
+    --warning-foreground: 220 15% 10%;
+
+    --border: 220 13% 91%;
+    --input: 220 14% 96%;
+    --ring: 214 89% 52%;
+
+    --radius: 1rem;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .dark {
+    --background: 220 15% 6%;
+    --foreground: 0 0% 96%;
+
+    --card: 220 15% 9%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 220 15% 9%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 214 89% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 214 100% 65%;
+
+    --secondary: 220 15% 14%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 220 8% 56%;
+
+    --accent: 214 89% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 80% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 100% 55%;
+    --warning-foreground: 220 15% 10%;
+
+    --border: 220 15% 16%;
+    --input: 220 15% 14%;
+    --ring: 214 89% 55%;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+    overscroll-behavior: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+  }
+
+  #root {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  img, video {
+    pointer-events: auto;
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  * {
+    -webkit-touch-callout: none;
+  }
+
+  /* iOS Input Fix - prevent zoom and ensure focus works on all iPhones */
+  input, textarea, select {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ensure virtual keyboard works on older iPhones */
+  @supports (-webkit-touch-callout: none) {
+    body.keyboard-open {
+      position: static !important;
+      overflow: auto !important;
+    }
+    
+    input:focus ~ *, textarea:focus ~ * {
+      scroll-margin-bottom: 300px;
+    }
+  }
+
+  /* Native app overscroll behavior */
+  html, body {
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer utilities {
+  /* Native app page transition */
+  .page-transition {
+    animation: pageSlideIn 0.28s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @keyframes pageSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Material ripple effect */
+  .ripple-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple-effect::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), hsl(var(--foreground) / 0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .ripple-effect:active::after {
+    opacity: 1;
+  }
+
+  /* Native-like pressed state */
+  .press-effect {
+    @apply transition-transform duration-100 active:scale-[0.97];
+  }
+
+  /* Smooth scroll container */
+  .native-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+  }
+
+  /* Safe area helpers */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Native app header style */
+  .app-header {
+    @apply sticky top-0 z-50 border-b border-border/30;
+    background: hsl(var(--card) / 0.65);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  /* Liquid Glass iOS Style */
+  .liquid-glass {
+    background: hsl(var(--card) / 0.55);
+    backdrop-filter: saturate(200%) blur(30px) brightness(1.05);
+    -webkit-backdrop-filter: saturate(200%) blur(30px) brightness(1.05);
+    border-bottom: 0.5px solid hsl(var(--border) / 0.3);
+    box-shadow: 0 1px 3px hsl(var(--foreground) / 0.04);
+  }
+
+  .dark .liquid-glass {
+    background: hsl(var(--card) / 0.45);
+    backdrop-filter: saturate(200%) blur(30px) brightness(0.95);
+    -webkit-backdrop-filter: saturate(200%) blur(30px) brightness(0.95);
+    border-bottom: 0.5px solid hsl(var(--border) / 0.2);
+    box-shadow: 0 1px 6px hsl(var(--foreground) / 0.08);
+  }
+
+  .liquid-glass-bottom {
+    background: hsl(var(--card) / 0.55);
+    backdrop-filter: saturate(200%) blur(30px) brightness(1.05);
+    -webkit-backdrop-filter: saturate(200%) blur(30px) brightness(1.05);
+    border-top: 0.5px solid hsl(var(--border) / 0.3);
+    box-shadow: 0 -1px 3px hsl(var(--foreground) / 0.04);
+  }
+
+  .dark .liquid-glass-bottom {
+    background: hsl(var(--card) / 0.45);
+    backdrop-filter: saturate(200%) blur(30px) brightness(0.95);
+    -webkit-backdrop-filter: saturate(200%) blur(30px) brightness(0.95);
+    border-top: 0.5px solid hsl(var(--border) / 0.2);
+    box-shadow: 0 -1px 6px hsl(var(--foreground) / 0.08);
+  }
+
+  /* Native card */
+  .app-card {
+    @apply bg-card rounded-2xl shadow-[var(--shadow-card)] border border-border/40;
+  }
+
+  /* Material-style elevation */
+  .elevation-1 {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .elevation-2 {
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.06);
+  }
+  .elevation-3 {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1), 0 3px 6px rgba(0,0,0,0.06);
+  }
+
+  /* iOS Emoji Style */
+  .emoji-ios {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.25s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Social interactions */
+  .hover-social {
+    @apply transition-all duration-150 hover:scale-110 active:scale-90;
+  }
+}
